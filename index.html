@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>УУАТ БИБЛИОТЕКА</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #1e3c72, #2a5298);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .helicopter-bg {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 40px;
+            opacity: 0.7;
+            transform: rotate(15deg);
+        }
+        
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #ffcc00;
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .logo p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .user-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        nav {
+            background: #34495e;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background: #1abc9c;
+        }
+        
+        .nav-btn.active {
+            background: #1abc9c;
+        }
+        
+        .tab {
+            display: none;
+            padding: 20px;
+            min-height: 500px;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .tab-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .search-section {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .search-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .search-option-btn {
+            background: white;
+            color: #7f8c8d;
+            border: 1px solid #bdc3c7;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .search-option-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .search-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .search-input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .search-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: #2980b9;
+        }
+        
+        .clear-search {
+            background: #95a5a6;
+        }
+        
+        .clear-search:hover {
+            background: #7f8c8d;
+        }
+        
+        .search-results-info {
+            margin: 10px 0;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border: 1px solid #ecf0f1;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .card-meta {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .card-description {
+            color: #34495e;
+            margin-bottom: 15px;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .card-date {
+            color: #7f8c8d;
+            font-size: 0.8rem;
+        }
+        
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .btn-success {
+            background: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background: #219a52;
+        }
+        
+        .btn-danger {
+            background: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #3498db;
+            border: 1px solid #3498db;
+        }
+        
+        .btn-outline:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #bdc3c7;
+        }
+        
+        .admin-panel {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .upload-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .file-preview {
+            margin-top: 20px;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            padding: 20px;
+            background: white;
+        }
+        
+        .pdf-viewer {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+        
+        .image-preview {
+            max-width: 100%;
+            max-height: 400px;
+        }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        .login-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .login-icon {
+            width: 70px;
+            height: 70px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 auto 15px;
+        }
+        
+        .login-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .login-subtitle {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .schedule-day {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .schedule-day h3 {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .schedule-table th {
+            background: #3498db;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .schedule-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .schedule-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .schedule-table tr:hover {
+            background: #e3f2fd;
+        }
+        
+        .para-name {
+            font-weight: bold;
+            color: #2c3e50;
+            width: 120px;
+        }
+        
+        .para-time {
+            color: #3498db;
+            font-weight: 500;
+        }
+        
+        .break-row {
+            background: #fff3cd !important;
+            font-weight: bold;
+            color: #856404;
+        }
+        
+        .file-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                justify-content: center;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .helicopter-bg {
+                display: none;
+            }
+            
+            .file-actions {
+                flex-direction: column;
+            }
+            
+            .schedule-table {
+                font-size: 14px;
+            }
+            
+            .schedule-table th,
+            .schedule-table td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="helicopter-bg">
+                <i class="fas fa-helicopter"></i>
+            </div>
+            <div class="logo">
+                <i class="fas fa-helicopter"></i>
+                <h1>УУАТ БИБЛИОТЕКА</h1>
+                <p>Электронная библиотека учебных материалов</p>
+            </div>
+            <div id="userStatus" class="user-status">
+                <i class="fas fa-user-shield"></i>
+                <span>Модератор</span>
+            </div>
+        </header>
+        
+        <nav>
+            <button class="nav-btn active" onclick="openTab('books')">
+                <i class="fas fa-book"></i>
+                <span>Учебная литература</span>
+            </button>
+            <button class="nav-btn" onclick="openTab('drawings')">
+                <i class="fas fa-drafting-compass"></i>
+                <span>Чертежи</span>
+            </button>
+            <button class="nav-btn" onclick="openTab('schedule')">
+                <i class="fas fa-bell"></i>
+                <span>Расписание звонков</span>
+            </button>
+            <button class="nav-btn" onclick="openTab('login')" id="loginTabBtn">
+                <i class="fas fa-key"></i>
+                <span>Вход модератора</span>
+            </button>
+        </nav>
+
+        <!-- Вкладка учебной литературы -->
+        <div id="books" class="tab active">
+            <h2 class="tab-title">
+                <i class="fas fa-book"></i>
+                <span>Учебная литература</span>
+            </h2>
+            
+            <div class="search-section">
+                <div class="search-options">
+                    <button class="search-option-btn active" onclick="setSearchMode('books', 'all')">Все поля</button>
+                    <button class="search-option-btn" onclick="setSearchMode('books', 'title')">По названию</button>
+                    <button class="search-option-btn" onclick="setSearchMode('books', 'author')">По автору</button>
+                    <button class="search-option-btn" onclick="setSearchMode('books', 'date')">По дате выпуска</button>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" id="bookSearch" class="search-input" placeholder="Поиск книг по всем полям...">
+                    <button class="search-btn" onclick="searchBooks()">
+                        <i class="fas fa-search"></i>
+                        <span>Поиск</span>
+                    </button>
+                    <button class="search-btn clear-search" onclick="clearBookSearch()" id="clearBookSearch" style="display:none">
+                        <i class="fas fa-times"></i>
+                        <span>Очистить</span>
+                    </button>
+                </div>
+                
+                <div id="bookSearchResultsInfo" class="search-results-info"></div>
+            </div>
+            
+            <div class="grid" id="booksGrid"></div>
+        </div>
+
+        <!-- Вкладка чертежей -->
+        <div id="drawings" class="tab">
+            <h2 class="tab-title">
+                <i class="fas fa-drafting-compass"></i>
+                <span>Чертежи и схемы</span>
+            </h2>
+            
+            <div class="search-section">
+                <div class="search-options">
+                    <button class="search-option-btn active" onclick="setSearchMode('drawings', 'all')">Все поля</button>
+                    <button class="search-option-btn" onclick="setSearchMode('drawings', 'title')">По названию</button>
+                    <button class="search-option-btn" onclick="setSearchMode('drawings', 'description')">По описанию</button>
+                    <button class="search-option-btn" onclick="setSearchMode('drawings', 'date')">По дате выпуска</button>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" id="drawingSearch" class="search-input" placeholder="Поиск чертежей по всем полям...">
+                    <button class="search-btn" onclick="searchDrawings()">
+                        <i class="fas fa-search"></i>
+                        <span>Поиск</span>
+                    </button>
+                    <button class="search-btn clear-search" onclick="clearDrawingSearch()" id="clearDrawingSearch" style="display:none">
+                        <i class="fas fa-times"></i>
+                        <span>Очистить</span>
+                    </button>
+                </div>
+                
+                <div id="drawingSearchResultsInfo" class="search-results-info"></div>
+            </div>
+            
+            <div class="grid" id="drawingsGrid"></div>
+        </div>
+
+        <!-- Вкладка расписания звонков -->
+        <div id="schedule" class="tab">
+            <h2 class="tab-title">
+                <i class="fas fa-bell"></i>
+                <span>Расписание звонков</span>
+            </h2>
+            
+            <div class="schedule-day">
+                <h3><i class="fas fa-calendar-day"></i> Понедельник</h3>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Пара</th>
+                            <th>Время</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="para-name">1 пара</td>
+                            <td class="para-time">9:10 - 9:55</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name"></td>
+                            <td class="para-time">10:00 - 10:45</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name">2 пара</td>
+                            <td class="para-time">10:55 - 11:40</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name"></td>
+                            <td class="para-time">11:45 - 12:30</td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="para-name">Обед</td>
+                            <td class="para-time">12:30 - 13:10</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name">3 пара</td>
+                            <td class="para-time">13:10 - 13:55</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name"></td>
+                            <td class="para-time">14:00 - 14:45</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name">4 пара</td>
+                            <td class="para-time">14:55 - 15:40</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name"></td>
+                            <td class="para-time">15:45 - 16:30</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name">5 пара</td>
+                            <td class="para-time">16:40 - 17:25</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name"></td>
+                            <td class="para-time">17:30 - 18:15</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="schedule-day">
+                <h3><i class="fas fa-calendar-week"></i> Вторник - Пятница</h3>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Пара</th>
+                            <th>Время</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="para-name">1 пара</td>
+                            <td class="para-time">8:30 - 9:15</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name"></td>
+                            <td class="para-time">9:20 - 10:05</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name">2 пара</td>
+                            <td class="para-time">10:15 - 11:00</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name"></td>
+                            <td class="para-time">11:05 - 11:50</td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="para-name">Обед</td>
+                            <td class="para-time">11:50 - 12:30</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name">3 пара</td>
+                            <td class="para-time">12:30 - 13:15</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name"></td>
+                            <td class="para-time">13:20 - 14:05</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name">4 пара</td>
+                            <td class="para-time">14:15 - 15:00</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name"></td>
+                            <td class="para-time">15:05 - 15:50</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name">5 пара</td>
+                            <td class="para-time">16:00 - 16:45</td>
+                        </tr>
+                        <tr>
+                            <td class="para-name"></td>
+                            <td class="para-time">16:50 - 17:35</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Вход для модератора -->
+        <div id="login" class="tab">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h2 class="login-title">Вход для модератора</h2>
+                    <p class="login-subtitle">Введите логин и пароль для доступа к панели управления</p>
+                    
+                    <div class="form-group">
+                        <input type="text" id="username" class="form-control" placeholder="Логин (moderator)">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" class="form-control" placeholder="Пароль (uuat)">
+                    </div>
+                    <button class="btn" onclick="login()" style="width: 100%; padding: 12px;">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Войти</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Панель администратора -->
+        <div id="admin" class="tab" style="display:none">
+            <h2 class="tab-title">
+                <i class="fas fa-cogs"></i>
+                <span>Панель модератора</span>
+            </h2>
+            
+            <div class="admin-panel">
+                <h3 class="admin-title">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Добавить учебный материал</span>
+                </h3>
+                <div class="upload-form">
+                    <div class="form-group">
+                        <label class="form-label">Название книги</label>
+                        <input type="text" id="bookTitle" class="form-control" placeholder="Введите название книги">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Автор</label>
+                        <input type="text" id="bookAuthor" class="form-control" placeholder="Введите автора">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Дата выпуска</label>
+                        <input type="text" id="bookReleaseDate" class="form-control" placeholder="Например: 2023, 2020-2022, 2019 год">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Категория</label>
+                        <select id="bookCategory" class="form-control">
+                            <option value="math">Математика</option>
+                            <option value="physics">Физика</option>
+                            <option value="programming">Программирование</option>
+                            <option value="engineering">Инженерия</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Файл</label>
+                        <input type="file" id="bookFile" class="form-control" accept=".pdf,.doc,.docx,.txt">
+                    </div>
+                    <button class="btn btn-success" onclick="uploadBook()">
+                        <i class="fas fa-upload"></i>
+                        <span>Загрузить книгу</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <h3 class="admin-title">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Добавить чертеж</span>
+                </h3>
+                <div class="upload-form">
+                    <div class="form-group">
+                        <label class="form-label">Название чертежа</label>
+                        <input type="text" id="drawingTitle" class="form-control" placeholder="Введите название чертежа">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Описание</label>
+                        <input type="text" id="drawingDescription" class="form-control" placeholder="Введите описание чертежа">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Дата выпуска</label>
+                        <input type="text" id="drawingReleaseDate" class="form-control" placeholder="Например: 2023, 2020-2022, 2019 год">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Файл</label>
+                        <input type="file" id="drawingFile" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.gif">
+                    </div>
+                    <button class="btn btn-success" onclick="uploadDrawing()">
+                        <i class="fas fa-upload"></i>
+                        <span>Загрузить чертеж</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <h3 class="admin-title">
+                    <i class="fas fa-tasks"></i>
+                    <span>Управление контентом</span>
+                </h3>
+                <div id="adminContent"></div>
+            </div>
+            
+            <button class="btn btn-danger" onclick="logout()" style="margin-top: 20px;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Выйти</span>
+            </button>
+        </div>
+
+        <!-- Просмотр файлов -->
+        <div id="filePreview" class="tab">
+            <h2 class="tab-title">
+                <i class="fas fa-eye"></i>
+                <span>Просмотр файла</span>
+            </h2>
+            <button class="btn" onclick="closePreview()" style="margin-bottom: 20px;">
+                <i class="fas fa-arrow-left"></i>
+                <span>Назад</span>
+            </button>
+            
+            <div id="previewContent" class="file-preview"></div>
+        </div>
+    </div>
+
+    <script>
+        // База данных в LocalStorage
+        let libraryDB = JSON.parse(localStorage.getItem('libraryDB')) || {
+            books: [],
+            drawings: []
+        };
+
+        // Состояние аутентификации
+        let isModeratorLoggedIn = localStorage.getItem('isModeratorLoggedIn') === 'true';
+
+        // Переменные для хранения текущих результатов поиска
+        let currentBookSearchResults = null;
+        let currentDrawingSearchResults = null;
+
+        // Режимы поиска
+        let bookSearchMode = 'all';
+        let drawingSearchMode = 'all';
+
+        // Переменная для отслеживания активной вкладки перед просмотром файла
+        let previousTab = 'books';
+
+        function saveDB() {
+            localStorage.setItem('libraryDB', JSON.stringify(libraryDB));
+        }
+
+        function openTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.style.display = 'none');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).style.display = 'block';
+            event.currentTarget.classList.add('active');
+            
+            // Сохраняем активную вкладку (кроме filePreview)
+            if (tabName !== 'filePreview') {
+                previousTab = tabName;
+            }
+            
+            if(tabName === 'books') {
+                // Если есть активный поиск, показываем результаты, иначе все книги
+                if (currentBookSearchResults) {
+                    displayBookSearchResults(currentBookSearchResults);
+                } else {
+                    loadBooks();
+                }
+            }
+            
+            if(tabName === 'drawings') {
+                // Если есть активный поиск, показываем результаты, иначе все чертежи
+                if (currentDrawingSearchResults) {
+                    displayDrawingSearchResults(currentDrawingSearchResults);
+                } else {
+                    loadDrawings();
+                }
+            }
+            
+            // Если пользователь уже вошел как модератор, показываем панель администратора
+            if(isModeratorLoggedIn && tabName === 'login') {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('admin').style.display = 'block';
+                loadAdminPanel();
+            }
+        }
+
+        // Установка режима поиска
+        function setSearchMode(type, mode) {
+            if (type === 'books') {
+                bookSearchMode = mode;
+                
+                // Обновляем активные кнопки
+                document.querySelectorAll('#books .search-option-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+                
+                // Обновляем placeholder
+                const placeholderMap = {
+                    'all': 'Поиск книг по всем полям...',
+                    'title': 'Поиск по названию книги...',
+                    'author': 'Поиск по автору...',
+                    'date': 'Поиск по дате выпуска...'
+                };
+                document.getElementById('bookSearch').placeholder = placeholderMap[mode];
+                
+            } else if (type === 'drawings') {
+                drawingSearchMode = mode;
+                
+                // Обновляем активные кнопки
+                document.querySelectorAll('#drawings .search-option-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+                
+                // Обновляем placeholder
+                const placeholderMap = {
+                    'all': 'Поиск чертежей по всем полям...',
+                    'title': 'Поиск по названию чертежа...',
+                    'description': 'Поиск по описанию...',
+                    'date': 'Поиск по дате выпуска...'
+                };
+                document.getElementById('drawingSearch').placeholder = placeholderMap[mode];
+            }
+        }
+
+        // Функции поиска книг
+        function searchBooks() {
+            const searchTerm = document.getElementById('bookSearch').value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                clearBookSearch();
+                return;
+            }
+            
+            let results = [];
+            
+            switch(bookSearchMode) {
+                case 'title':
+                    results = libraryDB.books.filter(book => 
+                        book.title.toLowerCase().includes(searchTerm)
+                    );
+                    break;
+                case 'author':
+                    results = libraryDB.books.filter(book => 
+                        book.author.toLowerCase().includes(searchTerm)
+                    );
+                    break;
+                case 'date':
+                    results = libraryDB.books.filter(book => 
+                        book.releaseDate && book.releaseDate.toLowerCase().includes(searchTerm)
+                    );
+                    break;
+                case 'all':
+                default:
+                    results = libraryDB.books.filter(book => 
+                        book.title.toLowerCase().includes(searchTerm) || 
+                        book.author.toLowerCase().includes(searchTerm) ||
+                        book.category.toLowerCase().includes(searchTerm) ||
+                        (book.releaseDate && book.releaseDate.toLowerCase().includes(searchTerm))
+                    );
+            }
+            
+            currentBookSearchResults = results;
+            displayBookSearchResults(results);
+            
+            // Показать кнопку очистки поиска
+            document.getElementById('clearBookSearch').style.display = 'flex';
+        }
+
+        function displayBookSearchResults(results) {
+            const grid = document.getElementById('booksGrid');
+            const info = document.getElementById('bookSearchResultsInfo');
+            
+            if (results.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-book-open"></i>
+                        <h3>По вашему запросу ничего не найдено</h3>
+                        <p>Попробуйте изменить параметры поиска</p>
+                    </div>
+                `;
+                info.textContent = 'Результатов не найдено';
+            } else {
+                grid.innerHTML = '';
+                results.forEach(book => {
+                    grid.innerHTML += `
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                            </div>
+                            <h3 class="card-title">${book.title}</h3>
+                            <p class="card-meta"><i class="fas fa-user-edit"></i> ${book.author}</p>
+                            <p class="card-meta"><i class="fas fa-tag"></i> ${getCategoryName(book.category)}</p>
+                            ${book.releaseDate ? `<p class="card-meta"><i class="fas fa-calendar"></i> ${book.releaseDate}</p>` : ''}
+                            
+                            <div class="file-actions">
+                                <button class="btn btn-outline" onclick="previewFile(${book.id}, 'book')">
+                                    <i class="fas fa-book-open"></i>
+                                    <span>Читать</span>
+                                </button>
+                                <button class="btn" onclick="downloadFile(${book.id}, 'book')">
+                                    <i class="fas fa-download"></i>
+                                    <span>Скачать файл</span>
+                                </button>
+                            </div>
+                            
+                            <div class="card-footer">
+                                <div class="card-date">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>${book.uploadDate}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                info.textContent = `Найдено книг: ${results.length}`;
+            }
+        }
+
+        function clearBookSearch() {
+            document.getElementById('bookSearch').value = '';
+            currentBookSearchResults = null;
+            document.getElementById('clearBookSearch').style.display = 'none';
+            document.getElementById('bookSearchResultsInfo').textContent = '';
+            loadBooks();
+        }
+
+        // Функции поиска чертежей
+        function searchDrawings() {
+            const searchTerm = document.getElementById('drawingSearch').value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                clearDrawingSearch();
+                return;
+            }
+            
+            let results = [];
+            
+            switch(drawingSearchMode) {
+                case 'title':
+                    results = libraryDB.drawings.filter(drawing => 
+                        drawing.title.toLowerCase().includes(searchTerm)
+                    );
+                    break;
+                case 'description':
+                    results = libraryDB.drawings.filter(drawing => 
+                        drawing.description && drawing.description.toLowerCase().includes(searchTerm)
+                    );
+                    break;
+                case 'date':
+                    results = libraryDB.drawings.filter(drawing => 
+                        drawing.releaseDate && drawing.releaseDate.toLowerCase().includes(searchTerm)
+                    );
+                    break;
+                case 'all':
+                default:
+                    results = libraryDB.drawings.filter(drawing => 
+                        drawing.title.toLowerCase().includes(searchTerm) || 
+                        (drawing.description && drawing.description.toLowerCase().includes(searchTerm)) ||
+                        (drawing.releaseDate && drawing.releaseDate.toLowerCase().includes(searchTerm))
+                    );
+            }
+            
+            currentDrawingSearchResults = results;
+            displayDrawingSearchResults(results);
+            
+            // Показать кнопку очистки поиска
+            document.getElementById('clearDrawingSearch').style.display = 'flex';
+        }
+
+        function displayDrawingSearchResults(results) {
+            const grid = document.getElementById('drawingsGrid');
+            const info = document.getElementById('drawingSearchResultsInfo');
+            
+            if (results.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-drafting-compass"></i>
+                        <h3>По вашему запросу ничего не найдено</h3>
+                        <p>Попробуйте изменить параметры поиска</p>
+                    </div>
+                `;
+                info.textContent = 'Результатов не найдено';
+            } else {
+                grid.innerHTML = '';
+                results.forEach(drawing => {
+                    grid.innerHTML += `
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-drafting-compass"></i>
+                                </div>
+                            </div>
+                            <h3 class="card-title">${drawing.title}</h3>
+                            <p class="card-description">${drawing.description || ''}</p>
+                            ${drawing.releaseDate ? `<p class="card-meta"><i class="fas fa-calendar"></i> ${drawing.releaseDate}</p>` : ''}
+                            
+                            <div class="file-actions">
+                                <button class="btn btn-outline" onclick="previewFile(${drawing.id}, 'drawing')">
+                                    <i class="fas fa-eye"></i>
+                                    <span>Просмотреть</span>
+                                </button>
+                                <button class="btn" onclick="downloadFile(${drawing.id}, 'drawing')">
+                                    <i class="fas fa-download"></i>
+                                    <span>Скачать файл</span>
+                                </button>
+                            </div>
+                            
+                            <div class="card-footer">
+                                <div class="card-date">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>${drawing.uploadDate}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                info.textContent = `Найдено чертежей: ${results.length}`;
+            }
+        }
+
+        function clearDrawingSearch() {
+            document.getElementById('drawingSearch').value = '';
+            currentDrawingSearchResults = null;
+            document.getElementById('clearDrawingSearch').style.display = 'none';
+            document.getElementById('drawingSearchResultsInfo').textContent = '';
+            loadDrawings();
+        }
+
+        // Обработка нажатия Enter в полях поиска
+        document.getElementById('bookSearch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBooks();
+            }
+        });
+
+        document.getElementById('drawingSearch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchDrawings();
+            }
+        });
+
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'moderator' && password === 'uuat') {
+                // Сохраняем состояние входа
+                isModeratorLoggedIn = true;
+                localStorage.setItem('isModeratorLoggedIn', 'true');
+                
+                // Обновляем интерфейс
+                updateUIForModerator();
+                
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('admin').style.display = 'block';
+                loadAdminPanel();
+            } else {
+                alert('❌ Неверный логин или пароль');
+            }
+        }
+
+        function logout() {
+            // Сбрасываем состояние входа
+            isModeratorLoggedIn = false;
+            localStorage.setItem('isModeratorLoggedIn', 'false');
+            
+            // Обновляем интерфейс
+            updateUIForUser();
+            
+            document.getElementById('admin').style.display = 'none';
+            document.getElementById('login').style.display = 'block';
+        }
+
+        function updateUIForModerator() {
+            // Обновляем кнопку в навигации
+            document.getElementById('loginTabBtn').innerHTML = `
+                <i class="fas fa-cogs"></i>
+                <span>Панель модератора</span>
+            `;
+            document.getElementById('loginTabBtn').setAttribute('onclick', "openTab('admin')");
+            
+            // Показываем статус пользователя
+            document.getElementById('userStatus').style.display = 'flex';
+        }
+
+        function updateUIForUser() {
+            // Возвращаем кнопку в исходное состояние
+            document.getElementById('loginTabBtn').innerHTML = `
+                <i class="fas fa-key"></i>
+                <span>Вход модератора</span>
+            `;
+            document.getElementById('loginTabBtn').setAttribute('onclick', "openTab('login')");
+            
+            // Скрываем статус пользователя
+            document.getElementById('userStatus').style.display = 'none';
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'math': 'Математика',
+                'physics': 'Физика',
+                'programming': 'Программирование',
+                'engineering': 'Инженерия',
+                'chemistry': 'Химия'
+            };
+            return categories[category] || category;
+        }
+
+        function uploadBook() {
+            const title = document.getElementById('bookTitle').value;
+            const author = document.getElementById('bookAuthor').value;
+            const releaseDate = document.getElementById('bookReleaseDate').value;
+            const category = document.getElementById('bookCategory').value;
+            const fileInput = document.getElementById('bookFile');
+            
+            if(title && author && fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const book = {
+                        id: Date.now(),
+                        title: title,
+                        author: author,
+                        releaseDate: releaseDate,
+                        category: category,
+                        filename: file.name,
+                        filetype: file.type,
+                        filedata: e.target.result,
+                        uploadDate: new Date().toLocaleDateString()
+                    };
+                    
+                    libraryDB.books.push(book);
+                    saveDB();
+                    loadBooks();
+                    loadAdminPanel();
+                    
+                    // Очистка формы
+                    document.getElementById('bookTitle').value = '';
+                    document.getElementById('bookAuthor').value = '';
+                    document.getElementById('bookReleaseDate').value = '';
+                    fileInput.value = '';
+                    
+                    alert('✅ Книга успешно добавлена!');
+                };
+                
+                reader.readAsDataURL(file);
+            } else {
+                alert('❌ Заполните все обязательные поля и выберите файл');
+            }
+        }
+
+        function uploadDrawing() {
+            const title = document.getElementById('drawingTitle').value;
+            const description = document.getElementById('drawingDescription').value;
+            const releaseDate = document.getElementById('drawingReleaseDate').value;
+            const fileInput = document.getElementById('drawingFile');
+            
+            if(title && fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const drawing = {
+                        id: Date.now(),
+                        title: title,
+                        description: description,
+                        releaseDate: releaseDate,
+                        filename: file.name,
+                        filetype: file.type,
+                        filedata: e.target.result,
+                        uploadDate: new Date().toLocaleDateString()
+                    };
+                    
+                    libraryDB.drawings.push(drawing);
+                    saveDB();
+                    loadDrawings();
+                    loadAdminPanel();
+                    
+                    // Очистка формы
+                    document.getElementById('drawingTitle').value = '';
+                    document.getElementById('drawingDescription').value = '';
+                    document.getElementById('drawingReleaseDate').value = '';
+                    fileInput.value = '';
+                    
+                    alert('✅ Чертеж успешно добавлен!');
+                };
+                
+                reader.readAsDataURL(file);
+            } else {
+                alert('❌ Заполните все обязательные поля');
+            }
+        }
+
+        function loadBooks() {
+            const grid = document.getElementById('booksGrid');
+            grid.innerHTML = '';
+            
+            if(libraryDB.books.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Пока нет загруженных книг</h3>
+                        <p>Добавьте первую книгу через панель модератора</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            libraryDB.books.forEach(book => {
+                grid.innerHTML += `
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                        </div>
+                        <h3 class="card-title">${book.title}</h3>
+                        <p class="card-meta"><i class="fas fa-user-edit"></i> ${book.author}</p>
+                        <p class="card-meta"><i class="fas fa-tag"></i> ${getCategoryName(book.category)}</p>
+                        ${book.releaseDate ? `<p class="card-meta"><i class="fas fa-calendar"></i> ${book.releaseDate}</p>` : ''}
+                        
+                        <div class="file-actions">
+                            <button class="btn btn-outline" onclick="previewFile(${book.id}, 'book')">
+                                <i class="fas fa-book-open"></i>
+                                <span>Читать</span>
+                            </button>
+                            <button class="btn" onclick="downloadFile(${book.id}, 'book')">
+                                <i class="fas fa-download"></i>
+                                <span>Скачать файл</span>
+                            </button>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="card-date">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>${book.uploadDate}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function loadDrawings() {
+            const grid = document.getElementById('drawingsGrid');
+            grid.innerHTML = '';
+            
+            if(libraryDB.drawings.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-drafting-compass"></i>
+                        <h3>Пока нет загруженных чертежей</h3>
+                        <p>Добавьте первый чертеж через панель модератора</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            libraryDB.drawings.forEach(drawing => {
+                grid.innerHTML += `
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-drafting-compass"></i>
+                            </div>
+                        </div>
+                        <h3 class="card-title">${drawing.title}</h3>
+                        <p class="card-description">${drawing.description || ''}</p>
+                        ${drawing.releaseDate ? `<p class="card-meta"><i class="fas fa-calendar"></i> ${drawing.releaseDate}</p>` : ''}
+                        
+                        <div class="file-actions">
+                            <button class="btn btn-outline" onclick="previewFile(${drawing.id}, 'drawing')">
+                                <i class="fas fa-eye"></i>
+                                <span>Просмотреть</span>
+                            </button>
+                            <button class="btn" onclick="downloadFile(${drawing.id}, 'drawing')">
+                                <i class="fas fa-download"></i>
+                                <span>Скачать файл</span>
+                            </button>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="card-date">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>${drawing.uploadDate}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function downloadFile(id, type) {
+            let fileItem;
+            if(type === 'book') {
+                fileItem = libraryDB.books.find(book => book.id === id);
+            } else {
+                fileItem = libraryDB.drawings.find(drawing => drawing.id === id);
+            }
+            
+            if(fileItem) {
+                const link = document.createElement('a');
+                link.href = fileItem.filedata;
+                link.download = fileItem.filename;
+                link.click();
+            }
+        }
+
+        function previewFile(id, type) {
+            let fileItem;
+            if(type === 'book') {
+                fileItem = libraryDB.books.find(book => book.id === id);
+                previousTab = 'books';
+            } else {
+                fileItem = libraryDB.drawings.find(drawing => drawing.id === id);
+                previousTab = 'drawings';
+            }
+            
+            if(fileItem) {
+                const previewContent = document.getElementById('previewContent');
+                previewContent.innerHTML = '';
+                
+                if(fileItem.filetype === 'application/pdf') {
+                    previewContent.innerHTML = `
+                        <embed class="pdf-viewer" src="${fileItem.filedata}" type="application/pdf">
+                        <div style="margin-top: 20px;">
+                            <p><strong>Название:</strong> ${fileItem.title}</p>
+                            <p><strong>Дата выпуска:</strong> ${fileItem.releaseDate || 'Не указана'}</p>
+                            <p><strong>Файл:</strong> ${fileItem.filename}</p>
+                        </div>
+                    `;
+                } else if(fileItem.filetype.startsWith('image/')) {
+                    previewContent.innerHTML = `
+                        <img class="image-preview" src="${fileItem.filedata}" alt="${fileItem.title}">
+                        <div style="margin-top: 20px;">
+                            <p><strong>Название:</strong> ${fileItem.title}</p>
+                            <p><strong>Дата выпуска:</strong> ${fileItem.releaseDate || 'Не указана'}</p>
+                            <p><strong>Файл:</strong> ${fileItem.filename}</p>
+                        </div>
+                    `;
+                } else if(fileItem.filetype === 'text/plain') {
+                    // Для текстовых файлов
+                    const textContent = atob(fileItem.filedata.split(',')[1]);
+                    previewContent.innerHTML = `
+                        <pre style="white-space: pre-wrap; background: white; padding: 15px; border: 1px solid #ccc; border-radius: 5px;">${textContent}</pre>
+                        <div style="margin-top: 20px;">
+                            <p><strong>Название:</strong> ${fileItem.title}</p>
+                            <p><strong>Дата выпуска:</strong> ${fileItem.releaseDate || 'Не указана'}</p>
+                            <p><strong>Файл:</strong> ${fileItem.filename}</p>
+                        </div>
+                    `;
+                } else {
+                    previewContent.innerHTML = `
+                        <div class="no-results">
+                            <i class="fas fa-file"></i>
+                            <h3>Этот тип файла нельзя просмотреть онлайн</h3>
+                            <p>Скачайте файл для просмотра</p>
+                            <button class="btn" onclick="downloadFile(${id}, '${type}')" style="margin-top: 15px;">
+                                <i class="fas fa-download"></i>
+                                <span>Скачать файл</span>
+                            </button>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <p><strong>Название:</strong> ${fileItem.title}</p>
+                            <p><strong>Дата выпуска:</strong> ${fileItem.releaseDate || 'Не указана'}</p>
+                            <p><strong>Файл:</strong> ${fileItem.filename}</p>
+                        </div>
+                    `;
+                }
+                
+                openTab('filePreview');
+            }
+        }
+
+        function closePreview() {
+            // Возвращаемся к предыдущей вкладке
+            if (previousTab) {
+                // Находим кнопку соответствующей вкладки и активируем ее
+                const tabButtons = document.querySelectorAll('.nav-btn');
+                for (let btn of tabButtons) {
+                    if (btn.textContent.includes(getTabName(previousTab))) {
+                        btn.click();
+                        break;
+                    }
+                }
+            } else {
+                // Если previousTab не установлена, возвращаемся к книгам
+                openTab('books');
+            }
+        }
+
+        function getTabName(tabId) {
+            const tabNames = {
+                'books': 'Учебная литература',
+                'drawings': 'Чертежи',
+                'schedule': 'Расписание звонков',
+                'login': 'Вход модератора',
+                'admin': 'Панель модератора'
+            };
+            return tabNames[tabId] || '';
+        }
+
+        function loadAdminPanel() {
+            const adminContent = document.getElementById('adminContent');
+            adminContent.innerHTML = '';
+            
+            if(libraryDB.books.length === 0 && libraryDB.drawings.length === 0) {
+                adminContent.innerHTML = '<p>Нет загруженных материалов</p>';
+                return;
+            }
+            
+            // Книги
+            if (libraryDB.books.length > 0) {
+                adminContent.innerHTML += '<h4 style="margin-bottom: 15px;">Загруженные книги:</h4>';
+                libraryDB.books.forEach(book => {
+                    adminContent.innerHTML += `
+                        <div class="card" style="margin-bottom: 15px;">
+                            <div class="card-header">
+                                <h3 class="card-title">${book.title}</h3>
+                                <button class="btn btn-danger" onclick="deleteBook(${book.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <p class="card-meta"><i class="fas fa-user-edit"></i> ${book.author}</p>
+                            ${book.releaseDate ? `<p class="card-meta"><i class="fas fa-calendar"></i> ${book.releaseDate}</p>` : ''}
+                            <p class="card-meta"><i class="fas fa-file"></i> ${book.filename}</p>
+                        </div>
+                    `;
+                });
+            }
+            
+            // Чертежи
+            if (libraryDB.drawings.length > 0) {
+                adminContent.innerHTML += '<h4 style="margin-top: 30px; margin-bottom: 15px;">Загруженные чертежи:</h4>';
+                libraryDB.drawings.forEach(drawing => {
+                    adminContent.innerHTML += `
+                        <div class="card" style="margin-bottom: 15px;">
+                            <div class="card-header">
+                                <h3 class="card-title">${drawing.title}</h3>
+                                <button class="btn btn-danger" onclick="deleteDrawing(${drawing.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <p class="card-description">${drawing.description || ''}</p>
+                            ${drawing.releaseDate ? `<p class="card-meta"><i class="fas fa-calendar"></i> ${drawing.releaseDate}</p>` : ''}
+                            <p class="card-meta"><i class="fas fa-file"></i> ${drawing.filename}</p>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        function deleteBook(id) {
+            if(confirm('Удалить эту книгу?')) {
+                libraryDB.books = libraryDB.books.filter(book => book.id !== id);
+                saveDB();
+                loadBooks();
+                loadAdminPanel();
+                
+                // Обновляем результаты поиска, если они активны
+                if (currentBookSearchResults) {
+                    currentBookSearchResults = currentBookSearchResults.filter(book => book.id !== id);
+                    if (currentBookSearchResults.length === 0) {
+                        clearBookSearch();
+                    } else {
+                        displayBookSearchResults(currentBookSearchResults);
+                    }
+                }
+            }
+        }
+
+        function deleteDrawing(id) {
+            if(confirm('Удалить этот чертеж?')) {
+                libraryDB.drawings = libraryDB.drawings.filter(drawing => drawing.id !== id);
+                saveDB();
+                loadDrawings();
+                loadAdminPanel();
+                
+                // Обновляем результаты поиска, если они активны
+                if (currentDrawingSearchResults) {
+                    currentDrawingSearchResults = currentDrawingSearchResults.filter(drawing => drawing.id !== id);
+                    if (currentDrawingSearchResults.length === 0) {
+                        clearDrawingSearch();
+                    } else {
+                        displayDrawingSearchResults(currentDrawingSearchResults);
+                    }
+                }
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        function init() {
+            // Проверяем состояние входа при загрузке
+            if(isModeratorLoggedIn) {
+                updateUIForModerator();
+            } else {
+                updateUIForUser();
+            }
+            
+            loadBooks();
+            loadDrawings();
+            
+            // Добавляем демо-данные при первом запуске
+            if(libraryDB.books.length === 0) {
+                // Создаем демо текстовый файл
+                const demoText = "data:text/plain;base64," + btoa("Это демонстрационный файл учебника.\n\nСодержание:\nГлава 1. Введение\nГлава 2. Основные понятия\nГлава 3. Практические задания");
+                
+                libraryDB.books.push({
+                    id: 1,
+                    title: "Аэродинамика вертолетов",
+                    author: "Петров А.В.",
+                    releaseDate: "2023 год",
+                    category: "engineering",
+                    filename: "aerodynamics.txt",
+                    filetype: "text/plain",
+                    filedata: demoText,
+                    uploadDate: new Date().toLocaleDateString()
+                });
+                
+                libraryDB.books.push({
+                    id: 2,
+                    title: "Конструкция вертолетных систем",
+                    author: "Сидоров И.П.",
+                    releaseDate: "2022 год",
+                    category: "engineering",
+                    filename: "helicopter_systems.txt",
+                    filetype: "text/plain",
+                    filedata: demoText,
+                    uploadDate: new Date().toLocaleDateString()
+                });
+                
+                saveDB();
+                loadBooks();
+            }
+        }
+
+        // Запускаем инициализацию при загрузке страницы
+        window.onload = init;
+    </script>
+</body>
+</html>
